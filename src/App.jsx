@@ -1,18 +1,21 @@
-import { SplitScreen } from "./components/split-screen";
+import { SmallAuthorListItems } from "./components/authors/SmallListItems";
+import { LargeAuthorListItems } from "./components/authors/LargeListItems";
+import { RegularList } from "./components/lists/Regular";
+import { authors } from "./data/authors";
 
-const LeftSideCompo = ({ title }) => {
-  return <h1 style={{ backgroundColor: "red" }}>{title}</h1>;
-};
-const RightSideCompo = ({ title }) => {
-  return <h1 style={{ backgroundColor: "yellow" }}>{title}</h1>;
-};
 function App() {
   return (
     <>
-      <SplitScreen leftWidth={1} rightWidth={3}>
-        <LeftSideCompo title={"Right"} />
-        <RightSideCompo title={"Left"} />
-      </SplitScreen>
+      <RegularList
+        items={authors}
+        sourceName={"authors"}
+        ItemComponent={SmallAuthorListItems}
+      />
+      <RegularList
+        items={authors}
+        sourceName={"authors"}
+        ItemComponent={LargeAuthorListItems}
+      />
     </>
   );
 }
