@@ -9,7 +9,12 @@ const RightSideCompo = () => {
 function App() {
   return (
     <>
-      <SplitScreen Left={LeftSideCompo} Right={RightSideCompo} />
+      <SplitScreen
+        Left={LeftSideCompo}
+        Right={RightSideCompo}
+        leftWidth={1}
+        rightWidth={3}
+      />
     </>
   );
 }
